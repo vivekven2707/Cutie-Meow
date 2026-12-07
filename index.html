@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#29213f">
+<meta name="description" content="Cutie Meow friendship app">
+<title>Cutie Meow ❤️ Dosti Site</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--ink:#29213f;--pink:#f58bb5;--pale:#fff0f6;--lav:#f3edff;--card:#fff;--muted:#786d86}
+*{box-sizing:border-box}
+body{margin:0;padding:12px;background:linear-gradient(150deg,#fff0f6,#f0ecff);font-family:Arial,sans-serif;color:var(--ink);min-height:100vh}
+.app{max-width:760px;margin:auto}
+header{background:var(--ink);color:white;padding:14px;border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 5px 18px #29213f22}
+header h1{font-size:clamp(20px,5vw,27px);margin:0;text-align:center}
+.iconbtn{border:0;border-radius:12px;min-width:42px;min-height:42px;background:#ffffff20;color:white;font-size:22px}
+.tag{text-align:center;color:#765a85;font-weight:bold;margin:15px 0 4px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 14px}
+nav{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0}
+button{cursor:pointer}
+.navbtn,.btn{border:0;border-radius:999px;padding:10px 13px;background:var(--ink);color:white;font-weight:bold;font-size:13px}
+.navbtn.active{background:#e875a2}
+.btn.light{background:white;color:var(--ink);border:1px solid #e6d9ef}
+.panel{background:white;border:1px solid #eadff4;border-radius:15px;padding:13px;margin:12px 0;box-shadow:0 3px 12px #39264c0b}
+.panel h2{font-size:17px;margin:0 0 10px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.friend{background:white;border-radius:14px;overflow:hidden;border:1px solid #eee7f7;box-shadow:0 4px 13px #35234b12;min-width:0}
+.photo{aspect-ratio:1;background:#e9e0f5;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#806a99}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo span{font-size:30px}
+.name{width:100%;border:0;border-top:1px solid #f0eaf7;padding:10px 3px;text-align:center;font-weight:bold;color:var(--ink);font-size:13px}
+.cardactions{display:flex;border-top:1px solid #f0eaf7}
+.cardactions button{flex:1;border:0;background:white;color:#755c8b;padding:9px 2px;font-size:12px}
+.cardactions button+button{border-left:1px solid #f0eaf7}
+.like{color:#d94e83!important;font-weight:bold}
+.hidden{display:none!important}
+input,textarea{font:inherit}
+.chatlog{height:220px;overflow:auto;background:#fbf8ff;border-radius:11px;padding:9px;margin:8px 0}
+.msg{background:white;border:1px solid #eee4f6;border-radius:12px;padding:8px 10px;margin:6px 0;overflow-wrap:anywhere}
+.msg small{display:block;color:#8a7c96;font-size:10px;margin-top:4px}
+.chatrow{display:flex;gap:7px}
+.chatrow input{min-width:0;flex:1;border:1px solid #ddd1e9;border-radius:10px;padding:10px}
+.quote{font-size:16px;text-align:center;line-height:1.5;color:#684d7c;padding:10px}
+.quoteauthor{text-align:center;color:#9a7b9e;font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row input[type=password],.row input[type=text]{flex:1;min-width:140px;border:1px solid #ddd1e9;border-radius:10px;padding:10px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{text-align:center;color:#806d8c;font-size:12px;padding:22px 5px}
+#loginScreen{position:fixed;inset:0;z-index:20;background:linear-gradient(150deg,#fff0f6,#eee8ff);display:flex;align-items:center;justify-content:center;padding:20px}
+.loginbox{width:min(100%,390px);background:white;padding:22px;border-radius:20px;box-shadow:0 12px 40px #29213f22;text-align:center}
+.loginbox h1{margin:5px 0;color:var(--ink)}
+.loginbox input{width:100%;padding:12px;border:1px solid #ddd1e9;border-radius:11px;margin:8px 0}
+#musicFile{display:none}
+@media(max-width:360px){body{padding:8px}.gallery{gap:7px}.name{font-size:11px}.cardactions button{font-size:10px}}
+</style>
+</head>
+<body>
+<div id="loginScreen">
+  <div class="loginbox">
+    <div style="font-size:42px">🐱❤️</div>
+    <h1>Cutie Meow</h1>
+    <p id="loginText">Create a password for this device.</p>
+    <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Enter password">
+    <input id="confirmInput" type="password" autocomplete="new-password" placeholder="Confirm password">
+    <button class="btn" id="loginButton">Set password</button>
+    <p class="small" id="loginHint">Use at least 4 characters. This is a simple local screen lock, not secure account protection.</p>
+    <p class="small" id="loginError" style="color:#c03968"></p>
+  </div>
+</div>
+
+<div class="app" id="mainApp">
+<header>
+  <button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+  <h1>Cutie Meow</h1>
+  <button class="iconbtn" id="lockBtn" aria-label="Lock">🔒</button>
+</header>
+<div class="tag">❤️ Dosti Site ❤️</div>
+<p class="sub">A little place for our favourite people and memories.</p>
+<nav>
+  <button class="navbtn active" data-target="friendsPanel">Friends</button>
+  <button class="navbtn" data-target="chatPanel">Chat</button>
+  <button class="navbtn" data-target="quotesPanel">Quotes</button>
+  <button class="navbtn" data-target="musicPanel">Music</button>
+</nav>
+
+<section id="friendsPanel">
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <strong>Our Friendship Gallery</strong>
+      <button class="btn light" id="saveBtn">Save</button>
+    </div>
+    <p class="small">Tap a name to edit it. Add a photo and give your friend a heart.</p>
+  </div>
+  <main class="gallery" id="gallery"></main>
+</section>
+
+<section id="chatPanel" class="hidden">
+  <div class="panel">
+    <h2>💬 Friendship Chat</h2>
+    <p class="small">A private message notebook on this device. These messages do not reach other phones.</p>
+    <div class="chatlog" id="chatLog"></div>
+    <div class="chatrow">
+      <input id="chatInput" type="text" maxlength="300" placeholder="Write a friendly message…">
+      <button class="btn" id="sendBtn">Send</button>
+    </div>
+    <div style="text-align:right;margin-top:8px"><button class="btn light" id="clearChatBtn">Clear chat</button></div>
+  </div>
+</section>
+
+<section id="quotesPanel" class="hidden">
+  <div class="panel">
+    <h2>🌷 Friendship Quote</h2>
+    <div class="quote" id="quoteText">A true friend makes every ordinary moment special.</div>
+    <div class="quoteauthor">— Cutie Meow</div>
+    <div style="text-align:center;margin-top:12px"><button class="btn" id="newQuoteBtn">Another quote ✨</button></div>
+  </div>
+</section>
+
+<section id="musicPanel" class="hidden">
+  <div class="panel">
+    <h2>🎵 Background Music</h2>
+    <p class="small">Choose an audio file stored on your phone. Press Play to start; browsers require a tap before music can play.</p>
+    <div class="row">
+      <button class="btn" id="chooseMusicBtn">Choose music</button>
+      <button class="btn light" id="playBtn">▶ Play</button>
+      <button class="btn light" id="stopBtn">Stop</button>
+    </div>
+    <input id="musicFile" type="file" accept="audio/*">
+    <p class="small" id="musicStatus">No music selected.</p>
+    <audio id="audioPlayer" loop></audio>
+  </div>
+</section>
+
+<div class="panel small">
+  <strong>Privacy note:</strong> This starter app stores photos, names, likes and chat in this browser on this device. Clearing browser data may erase them. The password gate is not a substitute for secure online authentication. Do not store sensitive information here.
+</div>
+<footer>Made with ❤️ for Dosti Site · Friends Forever</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = "cutieMeowUpgrade_v1";
+const PASSKEY = "cutieMeowPassHash_v1";
+const QUOTES = [
+ "A true friend makes every ordinary moment special.",
+ "Side by side or miles apart, true friends stay close at heart.",
+ "Friendship is a little world built with trust and laughter.",
+ "Good friends make happy memories even on simple days.",
+ "A friend is one of life's sweetest gifts.",
+ "Together, every day becomes a beautiful memory.",
+ "Real friendship is caring, sharing and being there."
+];
+let data = loadData();
+let currentQuote = 0;
+let selectedMusicUrl = "";
+
+function loadData(){
+ try{
+  const v=JSON.parse(localStorage.getItem(KEY));
+  if(v && Array.isArray(v.friends) && v.friends.length===9) return v;
+ }catch(e){}
+ return {friends:Array.from({length:9},(_,i)=>({name:"Friend "+(i+1),photo:"",likes:0})),chat:[]};
+}
+function saveData(show=false){
+ try{localStorage.setItem(KEY,JSON.stringify(data));if(show)alert("Saved on this device ❤️");}
+ catch(e){alert("Storage is full. Try smaller photos or remove some photos.");}
+}
+function renderFriends(){
+ const g=$("gallery");g.innerHTML="";
+ data.friends.forEach((f,i)=>{
+  const card=document.createElement("article");card.className="friend";
+  const photo=document.createElement("div");photo.className="photo";
+  if(f.photo){const im=document.createElement("img");im.src=f.photo;im.alt=f.name;photo.append(im);}
+  else{const span=document.createElement("span");span.textContent="🐱";photo.append(span);}
+  const name=document.createElement("input");name.className="name";name.value=f.name;name.maxLength=30;name.setAttribute("aria-label","Friend name");
+  name.addEventListener("input",()=>{f.name=name.value;saveData();});
+  const file=document.createElement("input");file.type="file";file.accept="image/*";file.hidden=true;
+  file.addEventListener("change",async()=>{if(!file.files[0])return;try{f.photo=await shrink(file.files[0]);saveData();renderFriends();}catch(e){alert("Could not load this photo.");}});
+  const actions=document.createElement("div");actions.className="cardactions";
+  const add=document.createElement("button");add.textContent=f.photo?"Change photo":"Add photo";add.onclick=()=>file.click();
+  const like=document.createElement("button");like.className="like";like.textContent="♥ "+(f.likes||0);like.onclick=()=>{f.likes=(f.likes||0)+1;saveData();renderFriends();};
+  actions.append(add,like);card.append(photo,name,file,actions);g.append(card);
+ });
+}
+function shrink(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=reject;r.onload=()=>{const im=new Image();im.onerror=reject;im.onload=()=>{const s=Math.min(1,600/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/jpeg",.76));};im.src=r.result;};r.readAsDataURL(file);});}
+function renderChat(){
+ const log=$("chatLog");log.innerHTML="";
+ if(!data.chat.length){const p=document.createElement("p");p.className="small";p.textContent="No messages yet. Start with a kind hello!";log.append(p);}
+ data.chat.forEach(m=>{const d=document.createElement("div");d.className="msg";const t=document.createElement("div");t.textContent=m.text;const s=document.createElement("small");s.textContent=m.time;d.append(t,s);log.append(d);});
+ log.scrollTop=log.scrollHeight;
+}
+function sendMessage(){
+ const input=$("chatInput"),text=input.value.trim();if(!text)return;
+ data.chat.push({text,time:new Date().toLocaleString()});if(data.chat.length>100)data.chat.shift();
+ input.value="";saveData();renderChat();
+}
+function showSection(id){
+ ["friendsPanel","chatPanel","quotesPanel","musicPanel"].forEach(x=>$(x).classList.toggle("hidden",x!==id));
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.target===id));
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.target)));
+$("saveBtn").onclick=()=>saveData(true);
+$("sendBtn").onclick=sendMessage;
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage();});
+$("clearChatBtn").onclick=()=>{if(confirm("Delete all messages on this device?")){data.chat=[];saveData();renderChat();}};
+$("newQuoteBtn").onclick=()=>{let n;do{n=Math.floor(Math.random()*QUOTES.length)}while(QUOTES.length>1&&n===currentQuote);currentQuote=n;$("quoteText").textContent=QUOTES[n];};
+$("chooseMusicBtn").onclick=()=>$("musicFile").click();
+$("musicFile").onchange=()=>{const file=$("musicFile").files[0];if(!file)return;if(selectedMusicUrl)URL.revokeObjectURL(selectedMusicUrl);selectedMusicUrl=URL.createObjectURL(file);$("audioPlayer").src=selectedMusicUrl;$("musicStatus").textContent="Selected: "+file.name;};
+$("playBtn").onclick=async()=>{const player=$("audioPlayer");if(!player.src){alert("Please choose a music file first.");return;}if(player.paused){try{await player.play();$("playBtn").textContent="⏸ Pause";}catch(e){alert("Tap Play again to start the selected audio.");}}else{player.pause();$("playBtn").textContent="▶ Play";}};
+$("stopBtn").onclick=()=>{$("audioPlayer").pause();$("audioPlayer").currentTime=0;$("playBtn").textContent="▶ Play";};
+$("menuBtn").onclick=()=>showSection("friendsPanel");
+$("lockBtn").onclick=()=>{ $("loginScreen").classList.remove("hidden"); $("mainApp").classList.add("hidden"); $("passwordInput").value=""; $("confirmInput").classList.add("hidden"); $("loginText").textContent="Enter your password to unlock."; $("loginButton").textContent="Unlock"; $("loginHint").textContent="This is a basic local screen lock, not secure account protection."; $("loginError").textContent=""; };
+async function hash(text){const bytes=new TextEncoder().encode(text);const digest=await crypto.subtle.digest("SHA-256",bytes);return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");}
+async function setupLogin(){
+ const saved=localStorage.getItem(PASSKEY);
+ if(saved){$("loginText").textContent="Enter your password to open Cutie Meow.";$("confirmInput").classList.add("hidden");$("loginButton").textContent="Unlock";}
+ else{$("loginText").textContent="Create a password for this device.";$("confirmInput").classList.remove("hidden");$("loginButton").textContent="Set password";}
+}
+$("loginButton").onclick=async()=>{
+ const p=$("passwordInput").value;
+ if(p.length<4){$("loginError").textContent="Please use at least 4 characters.";return;}
+ const saved=localStorage.getItem(PASSKEY);
+ if(!saved){
+  if(p!==$("confirmInput").value){$("loginError").textContent="Passwords do not match.";return;}
+  localStorage.setItem(PASSKEY,await hash(p));
+ }else if(await hash(p)!==saved){$("loginError").textContent="Incorrect password. Try again.";return;}
+ $("loginScreen").classList.add("hidden");$("mainApp").classList.remove("hidden");$("passwordInput").value="";$("confirmInput").value="";
+};
+renderFriends();renderChat();setupLogin();
+if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
